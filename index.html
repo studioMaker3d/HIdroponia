@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Torre Hidropônica</title>
+
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<style>
+  body {
+    margin: 0;
+    padding: 15px;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #020617;
+    color: #e5e7eb;
+  }
+
+  h1 {
+    text-align: center;
+    color: #22c55e;
+    margin-bottom: 20px;
+  }
+
+  .card {
+    background: #020617;
+    border: 1px solid #1e293b;
+    border-radius: 14px;
+    padding: 15px;
+    margin-bottom: 15px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+  }
+
+  .row {
+    margin-bottom: 6px;
+  }
+
+  .label {
+    color: #94a3b8;
+  }
+
+  .value {
+    font-weight: bold;
+  }
+
+  button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 10px;
+    font-size: 16px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+  }
+
+  .green { background: #22c55e; color: #022c22; }
+  .blue  { background: #38bdf8; color: #082f49; }
+  .yellow{ background: #facc15; color: #422006; }
+  .red   { background: #ef4444; color: #450a0a; }
+</style>
+</head>
+
+<body>
+
+<h1>🌱 Torre Hidropônica</h1>
+
+<div class="card">
+  <div class="row"><span class="label">Modo:</span> <span class="value">☀️ Diurno</span></div>
+  <div class="row"><span class="label">Relé 1:</span> <span class="value">🟢 Ligado (Auto)</span></div>
+  <div class="row"><span class="label">Relé 2:</span> <span class="value">🔴 Desligado</span></div>
+  <div class="row"><span class="label">Temperatura:</span> <span class="value">26 °C</span></div>
+  <div class="row"><span class="label">Umidade:</span> <span class="value">58 %</span></div>
+  <div class="row"><span class="label">Luz:</span> <span class="value">💡 Claro</span></div>
+  <div class="row"><span class="label">Próxima ação:</span> <span class="value">Desligar em 12 min</span></div>
+</div>
+
+<div class="card">
+  <button class="green" onclick="enviar('R1_TOGGLE')">🔁 Relé 1 ON / OFF</button>
+  <button class="blue" onclick="enviar('R2_TOGGLE')">🔌 Relé 2 ON / OFF</button>
+  <button class="yellow" onclick="enviar('AUTO_MANUAL')">⚙️ Auto / Manual</button>
+</div>
+
+<div class="card">
+  <button class="green" onclick="enviar('DIA_ON_UP')">➕ Liga Diurno</button>
+  <button class="red" onclick="enviar('DIA_ON_DOWN')">➖ Liga Diurno</button>
+
+  <button class="green" onclick="enviar('NOITE_ON_UP')">➕ Liga Noturno</button>
+  <button class="red" onclick="enviar('NOITE_ON_DOWN')">➖ Liga Noturno</button>
+</div>
+
+<script>
+  const tg = window.Telegram.WebApp;
+  tg.expand();
+
+  function enviar(cmd) {
+    tg.sendData(cmd);
+  }
+</script>
+
+</body>
+</html>
